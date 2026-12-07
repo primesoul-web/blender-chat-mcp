@@ -6,7 +6,7 @@
 
 # Web Chat Blender MCP
 
-Connect Google Gemini Web, Claude, ChatGPT & GitHub Copilot with Blender using Model Context Protocol — **No API Key Required**
+Connect Google Gemini Web, Claude & ChatGPT with Blender using Model Context Protocol — **No API Key Required**
 
 <br>
 
@@ -243,14 +243,17 @@ This generates `dist/Blender_Chat_MCP_2.2.2.zip` containing only the clean `.py`
 
 ## Running the Automated Tests
 
-The `tests/` directory contains the multi-version compatibility suite (requires Blender, `httpx`, and the official `mcp` Python SDK):
+The `tests/` directory contains the compatibility verification suite:
 
 ```bash
-# Run full background + GUI compatibility matrix across installed Blender binaries:
-xvfb-run -a python3 tests/compat_matrix.py \
-  --zip dist/Blender_Chat_MCP_2.2.2.zip --logs qa/local-matrix \
-  /path/to/blender-3.3.0/blender /path/to/blender-5.3.0/blender
+# Run feature & API compatibility probes against any installed Blender binary:
+blender -b --factory-startup --python tests/compat_features.py -- dist/Blender_Chat_MCP_2.2.2.zip
+
+# Or run across multiple Blender versions via the matrix runner (requires httpx + mcp SDK):
+python3 tests/compat_matrix.py --features --zip dist/Blender_Chat_MCP_2.2.2.zip /path/to/blender
 ```
+
+*(Full upgrade-regression scripts such as `release_220.py`, `regress_210.py`, and `hotfix_221.py` additionally reference historical `v2.0.0`–`v2.2.0` `baseline/` fixtures packaged separately in the test archive.)*
 
 See [`tests/README.md`](tests/README.md) and [`docs/COMPATIBILITY_AUDIT_2.2.2.md`](docs/COMPATIBILITY_AUDIT_2.2.2.md) for full details.
 

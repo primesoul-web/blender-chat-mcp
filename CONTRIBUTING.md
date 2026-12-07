@@ -23,6 +23,10 @@ Contributions, bug reports, multi-version Blender test results, and pull request
    ```
 5. **Run verification tests** before opening a PR:
    ```bash
-   python tests/release_220.py
-   python tests/regress_210.py
+   blender -b --factory-startup --python tests/compat_features.py -- dist/Blender_Chat_MCP_2.2.2.zip
    ```
+   *(If you also have `httpx`, `mcp`, and the historical `baseline/` fixtures from the test archive, run `python3 tests/compat_matrix.py --zip dist/Blender_Chat_MCP_2.2.2.zip /path/to/blender`.)*
+
+## License
+
+By contributing, you agree that your contributions will be licensed under the repository's [MIT License](LICENSE).
