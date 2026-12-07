@@ -29,4 +29,4 @@ Contributions, bug reports, multi-version Blender test results, and pull request
 
 ## License
 
-By contributing, you agree that your contributions will be licensed under the repository's [MIT License](LICENSE).
+By contributing, you agree that your contributions will be licensed under the repository's [GNU General Public License v3.0 (GPL-3.0)](LICENSE).
