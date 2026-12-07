@@ -1,22 +1,29 @@
 <div align="center">
 
-<img src="assets/hero-banner.png" alt="Web Chat Blender MCP — Connect Blender to Gemini Web, Claude, ChatGPT & Local MCP Clients" width="760">
+<br>
+
+<img src="assets/hero-banner.png" alt="Web Chat Blender MCP — Connect Google Gemini Web & AI Chats with Blender using Model Context Protocol" width="580">
 
 # Web Chat Blender MCP
 
-**Control Blender directly from Gemini Web, Claude, ChatGPT, and local MCP chats — no API key required.**
+Connect Google Gemini Web, Claude, ChatGPT & GitHub Copilot with Blender using Model Context Protocol — **No API Key Required**
+
+<br>
+
+---
 
 [![Version](https://img.shields.io/badge/version-2.2.1-f5792a?style=flat-square)](#step-1-download--install-the-add-on-in-blender)
 [![Blender](https://img.shields.io/badge/Blender-3.3%2B-265787?style=flat-square)](https://www.blender.org/)
 [![MCP Tools](https://img.shields.io/badge/MCP%20Tools-114%20across%205%20Sets-4ea1ff?style=flat-square)](docs/TOOLS_REFERENCE.md)
 [![No API Key](https://img.shields.io/badge/API%20Key-Not%20Required-2ea44f?style=flat-square)](#step-5-connect-your-ai-chat)
 [![OAuth 2.1](https://img.shields.io/badge/Auth-OAuth%202.1%20%2B%20PKCE-6f42c1?style=flat-square)](#step-4-start-the-bridge-choose-tool-set--permissions)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
 
 [Download Add-on Build (v2.2.1 ZIP)](../../releases/tag/v2.2.1) · [Upload AI Workflow Guide (.md)](docs/Blender_Chat_MCP_2.2.1_AI_Workflow_Guide.md) · [114-Tool Reference](docs/TOOLS_REFERENCE.md) · [QA Verification Report](docs/VERIFICATION_REPORT.md)
 
 </div>
 
----
+## Powering Blender with Web Chat AI over MCP (Zero API Costs)
 
 Connect **Gemini Web**, **Claude**, **ChatGPT**, or **local desktop MCP clients** straight to the active **Blender** scene on your computer—using your existing web chat subscription instead of paying for external API tokens.
 
@@ -207,7 +214,7 @@ Open **Edit → Preferences → Add-ons → Blender Chat MCP** (expand with **�
 | **Claude** | **Customize → Connectors → Add custom connector** → paste the HTTPS `/mcp` URL → choose **OAuth → Automatic registration (DCR)** → approve with the Blender Pairing Code. |
 | **ChatGPT** | Add the HTTPS `/mcp` URL as a custom MCP app with OAuth → approve with the Blender Pairing Code. |
 | **Other Streamable HTTP Clients** | Use the HTTPS `/mcp` URL with OAuth 2.1 (S256 PKCE). If the provider uses a custom callback URL, paste its exact HTTPS callback into **Extra OAuth Redirect URLs** in Blender preferences and restart the bridge. |
-| **Local MCP Clients** | Switch Blender to **Local Only**, copy the `http://127.0.0.1:<port>/mcp` URL, and pass `Authorization: Bearer <token>` using **Copy Local Bearer Token** (or localhost OAuth). |
+| **GitHub Copilot (VS Code) / Local MCP Clients** | Switch Blender to **Local Only**, copy the `http://127.0.0.1:<port>/mcp` URL, and pass `Authorization: Bearer <token>` using **Copy Local Bearer Token** (or localhost OAuth). |
 
 ---
 
@@ -261,3 +268,10 @@ See [`tests/README.md`](tests/README.md) and [`docs/VERIFICATION_REPORT.md`](doc
 | *"Switch Blender to Object Mode..."* | Exit Edit/Sculpt/Pose mode into **Object Mode** in Blender's 3D Viewport. |
 | *"Blender is busy"* | Ask the chat to run tool calls sequentially or batch them with `batch`. |
 | Hidden tool errors after switching **Tool Set** | Refresh/reconnect the connector in your AI chat so it re-fetches `tools/list`. |
+
+---
+
+## Contributing & License
+
+- Contributions are welcome—see [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
+- Released under the [MIT License](LICENSE).
