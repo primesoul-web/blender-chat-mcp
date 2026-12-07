@@ -1,0 +1,58 @@
+HTTP tools/list bytes {'ALL': 59156, 'CORE': 14935, 'MODELING': 34572, 'ANIMATION': 17376, 'PRESENTATION': 22478}
+New tool invalid and permission cases completed.
+Native one-step batch undo/redo and manual change refusal passed.
+Rigid settle cleanup, pre-existing world/cache preservation, bake and cancel passed.
+All four Geometry Nodes presets evaluated, and studio framed its subject.
+Capture labels changed both PNGs and the viewport restored on success and failure.
+Testing viewport shading SOLID.
+Testing viewport shading WIREFRAME.
+SKIP viewport shading MATERIAL (software display fallback).
+Testing viewport shading RENDERED.
+  + Exception Group Traceback (most recent call last):
+  |   File "/workspace/scratch/f6c8e07014d1/tests/release_220.py", line 443, in <module>
+  |     main()
+  |   File "/workspace/scratch/f6c8e07014d1/tests/release_220.py", line 430, in main
+  |     asyncio.run(exercise(state, root, arguments.gui, arguments.version, arguments.skip_shading))
+  |   File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py", line 195, in run
+  |     return runner.run(main)
+  |            ^^^^^^^^^^^^^^^^
+  |   File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py", line 118, in run
+  |     return self._loop.run_until_complete(task)
+  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+  |     return future.result()
+  |            ^^^^^^^^^^^^^^^
+  |   File "/workspace/scratch/f6c8e07014d1/tests/release_220.py", line 61, in exercise
+  |     async with streamable_http_client(url, http_client=net) as (read, write, _):
+  |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 231, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/mcp/client/streamable_http.py", line 647, in streamable_http_client
+  |     async with anyio.create_task_group() as tg:
+  |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 815, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Exception Group Traceback (most recent call last):
+    |   File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/mcp/client/streamable_http.py", line 670, in streamable_http_client
+    |     yield (
+    |   File "/workspace/scratch/f6c8e07014d1/tests/release_220.py", line 62, in exercise
+    |     async with ClientSession(read, write) as mcp:
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/mcp/shared/session.py", line 238, in __aexit__
+    |     return await self._task_group.__aexit__(exc_type, exc_val, exc_tb)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 815, in __aexit__
+    |     raise BaseExceptionGroup(
+    | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+    +-+---------------- 1 ----------------
+      | Traceback (most recent call last):
+      |   File "/workspace/scratch/f6c8e07014d1/tests/release_220.py", line 372, in exercise
+      |     data = await call("capture_views", {"width":128,"views":["FRONT"],"shading":shading,
+      |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "/workspace/scratch/f6c8e07014d1/tests/release_220.py", line 71, in call
+      |     assert time.monotonic() < deadline, (tool, result)
+      |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      | AssertionError: ('capture_views', CallToolResult(meta=None, content=[TextContent(type='text', text='{"status": "processing", "job_id": "c755eb7f108f4628819849eccc58fc37", "next": "Call get_job_result with this job_id after a short wait."}', annotations=None, meta=None)], structuredContent={'status': 'processing', 'job_id': 'c755eb7f108f4628819849eccc58fc37', 'next': 'Call get_job_result with this job_id after a short wait.'}, isError=False))
+      +------------------------------------

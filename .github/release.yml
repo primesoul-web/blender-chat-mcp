@@ -1,0 +1,29 @@
+changelog:
+  exclude:
+    labels:
+      - skip-changelog
+      - internal
+    authors:
+      - dependabot[bot]
+      - github-actions[bot]
+  categories:
+    - title: "Breaking Changes"
+      labels:
+        - breaking
+        - breaking-change
+    - title: "New Features"
+      labels:
+        - enhancement
+        - feature
+    - title: "Bug Fixes & Compatibility"
+      labels:
+        - bug
+        - fix
+        - compatibility
+    - title: "Documentation"
+      labels:
+        - documentation
+        - docs
+    - title: "Other Changes"
+      labels:
+        - "*"

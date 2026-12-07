@@ -1,0 +1,20 @@
+socket(): Operation not permitted
+socket(): Operation not permitted
+Blender 3.3.0 (hash 0759f671ce1f built 2022-09-07 00:16:43)
+/home/agent/.local/run/gvfs/ non-existent directory
+Info: Modules Installed () from '/workspace/scratch/f6c8e07014d1/dist/Blender_Chat_MCP_2.2.0.zip' into '/tmp/blender-matrix-jsxfxnrs/scripts/addons'
+Info: Modules Installed () from '/workspace/scratch/f6c8e07014d1/dist/Blender_Chat_MCP_2.2.2.zip' into '/tmp/blender-matrix-jsxfxnrs/scripts/addons'
+reloading addon: blender_chat_mcp 1796643728.8715835 1796643729.5429425 '/tmp/blender-matrix-jsxfxnrs/scripts/addons/blender_chat_mcp/__init__.py'
+Modules Installed () from '/workspace/scratch/f6c8e07014d1/dist/Blender_Chat_MCP_2.2.0.zip' into '/tmp/blender-matrix-jsxfxnrs/scripts/addons'
+Info: Modules Installed () from '/workspace/scratch/f6c8e07014d1/dist/Blender_Chat_MCP_2.2.0.zip' into '/tmp/blender-matrix-jsxfxnrs/scripts/addons'
+CREASE: original error reproduced on native legacy layer.
+BEVEL_WEIGHT: original error reproduced on native legacy layer.
+reloading addon: blender_chat_mcp 1796643729.5429425 1796643729.7670908 '/tmp/blender-matrix-jsxfxnrs/scripts/addons/blender_chat_mcp/__init__.py'
+Modules Installed () from '/workspace/scratch/f6c8e07014d1/dist/Blender_Chat_MCP_2.2.2.zip' into '/tmp/blender-matrix-jsxfxnrs/scripts/addons'
+Info: Modules Installed () from '/workspace/scratch/f6c8e07014d1/dist/Blender_Chat_MCP_2.2.2.zip' into '/tmp/blender-matrix-jsxfxnrs/scripts/addons'
+module changed on disk: '/tmp/blender-matrix-jsxfxnrs/scripts/addons/blender_chat_mcp/__init__.py' reloading...
+CREASE: create, update and clear passed on native legacy layer.
+BEVEL_WEIGHT: create, update and clear passed on native legacy layer.
+In-place ZIP upgrade and dependent imports after re-enable passed.
+
+Blender quit

@@ -3,7 +3,7 @@
 bl_info = {
     "name": "Blender Chat MCP",
     "author": "Blender Chat MCP contributors",
-    "version": (2, 2, 1),
+    "version": (2, 2, 2),
     "blender": (3, 3, 0),
     "location": "3D Viewport > Sidebar > Chat MCP",
     "description": "Connect an MCP-compatible AI chat to the active Blender scene",

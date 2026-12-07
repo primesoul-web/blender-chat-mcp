@@ -295,7 +295,8 @@ def _settings(owner):
     for prop in properties:
         name = prop.identifier
         if name in {"name", "name_full", "users", "is_updated", "rna_type", "session_uid", "is_runtime_data",
-                    "is_evaluated", "is_editable", "tag", "is_embedded_data", "is_library_indirect",
+                    # Blender toggles use_extra_user as it remaps IDs during undo.
+                    "is_evaluated", "is_editable", "tag", "use_extra_user", "is_embedded_data", "is_library_indirect",
                     "is_missing", "is_grease_pencil", "is_active", "active_texture_index", "denoiser"}:
             continue
         if prop.is_readonly or prop.type in {"COLLECTION", "POINTER"}:

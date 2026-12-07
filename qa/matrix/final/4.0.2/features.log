@@ -1,0 +1,17 @@
+socket(): Operation not permitted
+socket(): Operation not permitted
+addon_utils.disable: blender_chat_mcp not disabled
+Modules Installed (blender_chat_mcp) from '/workspace/scratch/f6c8e07014d1/dist/Blender_Chat_MCP_2.2.2.zip' into '/tmp/blender-matrix-o1_wt71d/scripts/addons'
+Info: Modules Installed (blender_chat_mcp) from '/workspace/scratch/f6c8e07014d1/dist/Blender_Chat_MCP_2.2.2.zip' into '/tmp/blender-matrix-o1_wt71d/scripts/addons'
+RUNTIME 4.0.2 3.10.13 /workspace/scratch/f6c8e07014d1/qa/matrix/builds/blender-4.0.2-linux-x64/4.0/python/bin/python3.10
+PASS principled_materials ['Specular IOR Level', 'Specular Tint', 'Transmission Weight', 'Coat Weight', 'Coat Roughness', 'Coat IOR', 'Coat Tint', 'Coat Normal', 'Emission Color', 'Emission Strength']
+PASS mix_rgb_shader_graph {'ShaderNodeMix': True, 'ShaderNodeMixRGB': True}
+PASS render_engines_and_samples ('BLENDER_EEVEE', 'taa_render_samples')
+PASS color_management ['Standard', 'AgX', 'Filmic', 'Filmic Log', 'False Color', 'Raw']
+PASS smoothing_and_edge_marks {'legacy_auto_smooth': True, 'angle_method': False}
+PASS geometry_sockets interface
+PASS action_slot_curves {'layered': False, 'legacy_curves': True}
+PASS file_operator_selection {'GLB': 'EXPORT_SCENE_OT_gltf', 'GLTF': 'EXPORT_SCENE_OT_gltf', 'FBX': 'EXPORT_SCENE_OT_fbx', 'OBJ': 'WM_OT_obj_export', 'STL': 'EXPORT_MESH_OT_stl', 'PLY': 'WM_OT_ply_export', '.glb': 'IMPORT_SCENE_OT_gltf', '.gltf': 'IMPORT_SCENE_OT_gltf', '.stl': 'WM_OT_stl_import', '.ply': 'WM_OT_ply_import'}
+Blender 4.0.2 (hash 9be62e85b727 built 2023-12-05 08:48:50)
+
+Blender quit

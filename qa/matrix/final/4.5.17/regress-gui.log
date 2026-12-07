@@ -1,0 +1,67 @@
+Verified legacy tools through the MCP SDK and Blender 4.5.17 LTS.
+addon_utils.disable: blender_chat_mcp not loaded
+Modules Installed (blender_chat_mcp) from '/tmp/blender-chat-tests-p8ge7nkf/Blender_Chat_MCP.zip' into '/tmp/blender-chat-tests-p8ge7nkf/scripts/addons'
+Info: Modules Installed (blender_chat_mcp) from '/tmp/blender-chat-tests-p8ge7nkf/Blender_Chat_MCP.zip' into '/tmp/blender-chat-tests-p8ge7nkf/scripts/addons'
+Verified clean process shutdown from Blender.
+Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:31:29)
+
+Blender quit
+
+Verified external mode, OAuth DCR, static credentials, PKCE and token rotation.
+addon_utils.disable: blender_chat_mcp not loaded
+Modules Installed (blender_chat_mcp) from '/tmp/blender-chat-tests-eqw11_4o/Blender_Chat_MCP.zip' into '/tmp/blender-chat-tests-eqw11_4o/scripts/addons'
+Info: Modules Installed (blender_chat_mcp) from '/tmp/blender-chat-tests-eqw11_4o/Blender_Chat_MCP.zip' into '/tmp/blender-chat-tests-eqw11_4o/scripts/addons'
+Verified clean process shutdown from Blender.
+Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:31:29)
+
+Blender quit
+
+Verified quick mode, OAuth DCR, static credentials, PKCE and token rotation.
+addon_utils.disable: blender_chat_mcp not loaded
+Modules Installed (blender_chat_mcp) from '/tmp/blender-chat-tests-i35sc79n/Blender_Chat_MCP.zip' into '/tmp/blender-chat-tests-i35sc79n/scripts/addons'
+Info: Modules Installed (blender_chat_mcp) from '/tmp/blender-chat-tests-i35sc79n/Blender_Chat_MCP.zip' into '/tmp/blender-chat-tests-i35sc79n/scripts/addons'
+Verified clean process shutdown from Blender.
+Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:31:29)
+
+Blender quit
+
+77 schemas discovered, 36 legacy names and required fields preserved.
+Permission and malformed-argument cases complete.
+success case apply_transform
+success case set_object_visibility
+success case create_empty
+success case rename_object
+success case look_at
+success case add_constraint
+success case update_camera
+success case update_light
+success case update_material
+success case assign_material
+success case update_modifier
+success case remove_modifier
+success case set_frame_range
+success case set_render_settings
+success case set_color_management
+success case uv_unwrap
+success case scatter_objects
+success case create_array
+success case drop_to_surface
+success case measure_objects
+success case convert_object
+success case create_node_material
+success case create_armature
+success case parent_with_weights
+success case pose_bone
+success case add_bone_constraint
+mesh operation EXTRUDE_FACES
+mesh operation INSET_FACES
+mesh operation BEVEL_EDGES
+mesh operation SUBDIVIDE
+mesh operation MERGE_BY_DISTANCE
+mesh operation RECALC_NORMALS
+mesh operation FLIP_NORMALS
+mesh operation TRIANGULATE
+mesh operation SMOOTH_VERTICES
+One undo reverted the editing call.
+Verified new tools: 41 | exporters: GLB, GLTF, OBJ, STL, PLY, FBX
+Stop Bridge cancelled the sequence and reset all four permission switches.

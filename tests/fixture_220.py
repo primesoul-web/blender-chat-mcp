@@ -10,6 +10,8 @@ root = Path(os.environ["TEST_ROOT"])
 bpy.context.preferences.view.show_splash = False
 bpy.context.preferences.edit.use_global_undo = True
 for archive in ("TEST_OLD_ZIP", "TEST_NEW_ZIP"):
+    if archive not in os.environ:
+        continue
     bpy.ops.preferences.addon_install(filepath=os.environ[archive], overwrite=True)
     mod = addon_utils.enable("blender_chat_mcp", default_set=True)
     version = tuple(int(part) for part in os.environ["TEST_RELEASE_VERSION"].split("."))
@@ -18,6 +20,28 @@ for archive in ("TEST_OLD_ZIP", "TEST_NEW_ZIP"):
         addon_utils.disable("blender_chat_mcp", default_set=True)
 from blender_chat_mcp import runtime, tick
 from blender_chat_mcp.ipc import read_json, write_json
+
+if trace_path := os.environ.get("MCP_TEST_SIGNATURE_TRACE"):
+    import hashlib
+    from types import SimpleNamespace
+    from blender_chat_mcp import awareness
+
+    class TraceDigest:
+        def __init__(self):
+            self.digest = hashlib.sha256()
+            self.fields = []
+
+        def update(self, chunk):
+            self.digest.update(chunk)
+            self.fields.append(chunk.hex())
+
+        def hexdigest(self):
+            value = self.digest.hexdigest()
+            with open(trace_path, "a", encoding="utf-8") as trace:
+                print(json.dumps({"digest": value, "fields": self.fields}), file=trace)
+            return value
+
+    awareness.hashlib = SimpleNamespace(sha256=TraceDigest)
 
 
 def view_state():
@@ -38,6 +62,13 @@ def view_state():
 
 
 def start():
+    # Keep the GUI smoke test bounded on CPU-backed OpenGL.
+    scene = bpy.context.scene
+    for settings, field, samples in ((getattr(scene, "eevee", None), "taa_samples", 4),
+                                     (getattr(scene, "eevee", None), "taa_render_samples", 8),
+                                     (getattr(scene, "cycles", None), "preview_samples", 4)):
+        if hasattr(settings, field):
+            setattr(settings, field, samples)
     prefs = bpy.context.preferences.addons["blender_chat_mcp"].preferences
     prefs.mode = "local"
     prefs.export_folder = str(root)

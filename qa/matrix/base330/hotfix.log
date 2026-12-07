@@ -1,0 +1,23 @@
+socket(): Operation not permitted
+socket(): Operation not permitted
+Blender 3.3.0 (hash 0759f671ce1f built 2022-09-07 00:16:43)
+/home/agent/.local/run/gvfs/ non-existent directory
+Info: Modules Installed (blender_chat_mcp) from '/workspace/scratch/f6c8e07014d1/dist/Blender_Chat_MCP_2.2.0.zip' into '/workspace/scratch/f6c8e07014d1/qa/matrix/base330/scripts/addons'
+Info: Modules Installed () from '/workspace/scratch/f6c8e07014d1/dist/Blender_Chat_MCP_2.2.1.zip' into '/workspace/scratch/f6c8e07014d1/qa/matrix/base330/scripts/addons'
+Error: Python: Traceback (most recent call last):
+  File "/workspace/scratch/f6c8e07014d1/tests/hotfix_221.py", line 130, in <module>
+    check_mark(hotfix, mark)
+  File "/workspace/scratch/f6c8e07014d1/tests/hotfix_221.py", line 96, in check_mark
+    assert values() == [.5 if index in {1, 3} else 0 for index in range(len(mesh.edges))]
+AssertionError
+addon_utils.disable: blender_chat_mcp not disabled
+Modules Installed (blender_chat_mcp) from '/workspace/scratch/f6c8e07014d1/dist/Blender_Chat_MCP_2.2.0.zip' into '/workspace/scratch/f6c8e07014d1/qa/matrix/base330/scripts/addons'
+Info: Modules Installed (blender_chat_mcp) from '/workspace/scratch/f6c8e07014d1/dist/Blender_Chat_MCP_2.2.0.zip' into '/workspace/scratch/f6c8e07014d1/qa/matrix/base330/scripts/addons'
+CREASE: original error reproduced on native legacy layer.
+BEVEL_WEIGHT: original error reproduced on native legacy layer.
+reloading addon: blender_chat_mcp 1796642869.6810088 1796642869.87795 '/workspace/scratch/f6c8e07014d1/qa/matrix/base330/scripts/addons/blender_chat_mcp/__init__.py'
+Modules Installed () from '/workspace/scratch/f6c8e07014d1/dist/Blender_Chat_MCP_2.2.1.zip' into '/workspace/scratch/f6c8e07014d1/qa/matrix/base330/scripts/addons'
+Info: Modules Installed () from '/workspace/scratch/f6c8e07014d1/dist/Blender_Chat_MCP_2.2.1.zip' into '/workspace/scratch/f6c8e07014d1/qa/matrix/base330/scripts/addons'
+module changed on disk: '/workspace/scratch/f6c8e07014d1/qa/matrix/base330/scripts/addons/blender_chat_mcp/__init__.py' reloading...
+
+Error: script failed, file: 'tests/hotfix_221.py', exiting.

@@ -185,6 +185,21 @@ def _source(context, target, value):
     return None
 
 
+def _set_modifier_input(modifier, identifier, value, default=None):
+    # Geometry Nodes moved modifier inputs from custom properties to RNA in Blender 5.2.
+    inputs = getattr(getattr(modifier, "properties", None), "inputs", None)
+    if inputs is not None:
+        socket = getattr(inputs, identifier, None)
+        if socket is None or not hasattr(socket, "value"):
+            raise ValueError("Blender did not expose the Geometry Nodes modifier input.")
+        before = socket.value
+        socket.value = value
+        return before, socket.value
+    before = modifier.get(identifier, default)
+    modifier[identifier] = value
+    return before, modifier[identifier]
+
+
 def add_geometry_nodes(context, args):
     obj = get_editable_object(context.scene, args["name"])
     preset = args["preset"]
@@ -215,7 +230,7 @@ def add_geometry_nodes(context, args):
         modifier.node_group = tree
         tree[PRESET_TAG] = preset
         if source is not None:
-            modifier[inputs["Instance"].identifier] = source
+            _set_modifier_input(modifier, inputs["Instance"].identifier, source)
             obj.update_tag()
     except Exception:
         if modifier:
@@ -249,8 +264,7 @@ def set_geometry_nodes_input(context, args):
     elif kind == "Float":
         value = float(value)
     identifier = socket.identifier
-    before = modifier.get(identifier, default)
-    modifier[identifier] = value
+    before, value = _set_modifier_input(modifier, identifier, value, default)
     obj.update_tag()
     return {**object_identity(obj), "modifier": modifier.name, "input": key,
             "before": before.name if isinstance(before, bpy.types.ID) else before,

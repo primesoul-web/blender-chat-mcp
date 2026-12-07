@@ -1,0 +1,18 @@
+socket(): Operation not permitted
+socket(): Operation not permitted
+Failed to open dir (No such file or directory): /home/agent/.local/run/gvfs/
+reloading addon: blender_chat_mcp 1796644159.3011413 1796644160.029261 '/tmp/blender-matrix-35i73li6/scripts/addons/blender_chat_mcp/__init__.py'
+Modules Installed () from '/workspace/scratch/f6c8e07014d1/dist/Blender_Chat_MCP_2.2.0.zip' into '/tmp/blender-matrix-35i73li6/scripts/addons'
+Info: Modules Installed () from '/workspace/scratch/f6c8e07014d1/dist/Blender_Chat_MCP_2.2.0.zip' into '/tmp/blender-matrix-35i73li6/scripts/addons'
+CREASE: original error reproduced on native legacy layer.
+BEVEL_WEIGHT: original error reproduced on native legacy layer.
+reloading addon: blender_chat_mcp 1796644160.029261 1796644160.3007782 '/tmp/blender-matrix-35i73li6/scripts/addons/blender_chat_mcp/__init__.py'
+Modules Installed () from '/workspace/scratch/f6c8e07014d1/dist/Blender_Chat_MCP_2.2.2.zip' into '/tmp/blender-matrix-35i73li6/scripts/addons'
+Info: Modules Installed () from '/workspace/scratch/f6c8e07014d1/dist/Blender_Chat_MCP_2.2.2.zip' into '/tmp/blender-matrix-35i73li6/scripts/addons'
+module changed on disk: '/tmp/blender-matrix-35i73li6/scripts/addons/blender_chat_mcp/__init__.py' reloading...
+CREASE: create, update and clear passed on native legacy layer.
+BEVEL_WEIGHT: create, update and clear passed on native legacy layer.
+In-place ZIP upgrade and dependent imports after re-enable passed.
+Blender 3.6.23 (hash e467db79ca8c built 2025-06-17 01:32:54)
+
+Blender quit

@@ -1,0 +1,11 @@
+HTTP tools/list bytes {'ALL': 59156, 'CORE': 14935, 'MODELING': 34572, 'ANIMATION': 17376, 'PRESENTATION': 22478}
+New tool invalid and permission cases completed.
+Native one-step batch undo/redo and manual change refusal passed.
+Rigid settle cleanup, pre-existing world/cache preservation, bake and cancel passed.
+All four Geometry Nodes presets evaluated, and studio framed its subject.
+Capture labels changed both PNGs and the viewport restored on success and failure.
+Testing viewport shading SOLID.
+Testing viewport shading WIREFRAME.
+Testing viewport shading MATERIAL.
+Testing viewport shading RENDERED.
+Verified 2.2 tools: 37 | graphical: True

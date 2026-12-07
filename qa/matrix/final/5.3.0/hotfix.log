@@ -1,0 +1,17 @@
+socket(): Operation not permitted
+socket(): Operation not permitted
+reloading addon meta-data: blender_chat_mcp '/tmp/blender-matrix-nh2yq6bu/scripts/addons/blender_chat_mcp/__init__.py' (time-stamp change detected)
+Modules Installed () from '/workspace/scratch/f6c8e07014d1/dist/Blender_Chat_MCP_2.2.0.zip' into '/tmp/blender-matrix-nh2yq6bu/scripts/addons'
+Info: Modules Installed () from '/workspace/scratch/f6c8e07014d1/dist/Blender_Chat_MCP_2.2.0.zip' into '/tmp/blender-matrix-nh2yq6bu/scripts/addons'
+CREASE: original error reproduced on BMesh float layer alias.
+BEVEL_WEIGHT: original error reproduced on BMesh float layer alias.
+reloading addon meta-data: blender_chat_mcp '/tmp/blender-matrix-nh2yq6bu/scripts/addons/blender_chat_mcp/__init__.py' (time-stamp change detected)
+Modules Installed () from '/workspace/scratch/f6c8e07014d1/dist/Blender_Chat_MCP_2.2.2.zip' into '/tmp/blender-matrix-nh2yq6bu/scripts/addons'
+Info: Modules Installed () from '/workspace/scratch/f6c8e07014d1/dist/Blender_Chat_MCP_2.2.2.zip' into '/tmp/blender-matrix-nh2yq6bu/scripts/addons'
+module changed on disk: '/tmp/blender-matrix-nh2yq6bu/scripts/addons/blender_chat_mcp/__init__.py' reloading...
+CREASE: create, update and clear passed on BMesh float layer alias.
+BEVEL_WEIGHT: create, update and clear passed on BMesh float layer alias.
+In-place ZIP upgrade and dependent imports after re-enable passed.
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit

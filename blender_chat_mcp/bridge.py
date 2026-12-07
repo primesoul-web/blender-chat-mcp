@@ -20,7 +20,7 @@ from oauth import CLIENT_NAME, OAuth, OAuthError, consent_page, same, secret, va
 from tools import LONG_TOOLS, PROFILES, TOOLS, check_arguments, tool_is_visible, tools_for_profile
 
 
-VERSION = "2.2.1"
+VERSION = "2.2.2"
 INSTRUCTIONS = (
     "Coordinates use Blender units, XYZ degrees and Z up. Front view looks along +Y. "
     "Names are exact and case-sensitive, including Blender suffixes like .001. Prefer batch "

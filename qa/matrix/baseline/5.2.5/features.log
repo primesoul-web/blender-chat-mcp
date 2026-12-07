@@ -1,0 +1,39 @@
+socket(): Operation not permitted
+socket(): Operation not permitted
+addon_utils.disable: blender_chat_mcp not loaded
+Modules Installed (blender_chat_mcp) from '/workspace/scratch/f6c8e07014d1/dist/Blender_Chat_MCP_2.2.1.zip' into '/tmp/blender-matrix-wz_69_dt/scripts/addons'
+Info: Modules Installed (blender_chat_mcp) from '/workspace/scratch/f6c8e07014d1/dist/Blender_Chat_MCP_2.2.1.zip' into '/tmp/blender-matrix-wz_69_dt/scripts/addons'
+RUNTIME 5.2.5 LTS 3.13.13 /workspace/scratch/f6c8e07014d1/qa/matrix/builds/blender-5.2.5-linux-x64/5.2/python/bin/python3.13
+PASS principled_materials ['Specular IOR Level', 'Specular Tint', 'Transmission Weight', 'Coat Weight', 'Coat Roughness', 'Coat IOR', 'Coat Tint', 'Coat Normal', 'Emission Color', 'Emission Strength']
+PASS mix_rgb_shader_graph {'ShaderNodeMix': True, 'ShaderNodeMixRGB': True}
+PASS render_engines_and_samples ('BLENDER_EEVEE', 'taa_render_samples')
+PASS color_management ['Standard', 'ACES 1.3', 'ACES 2.0', 'Khronos PBR Neutral', 'AgX', 'Filmic', 'Filmic Log', 'False Color', 'Raw']
+PASS smoothing_and_edge_marks {'legacy_auto_smooth': False, 'angle_method': True}
+FAIL geometry_sockets
+Traceback (most recent call last):
+  File "/workspace/scratch/f6c8e07014d1/tests/compat_features.py", line 25, in check
+    print("PASS", fn.__name__, fn(), flush=True)
+                               ~~^^
+  File "/workspace/scratch/f6c8e07014d1/tests/compat_features.py", line 93, in geometry_sockets
+    call("set_geometry_nodes_input",name="Cube", input="Count X", value_json="4")
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f6c8e07014d1/tests/compat_features.py", line 19, in call
+    return addon.perform(ctx, tool, args, True, True, True)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/blender-matrix-wz_69_dt/scripts/addons/blender_chat_mcp/scene.py", line 301, in perform
+    return handler(context, args)
+  File "/tmp/blender-matrix-wz_69_dt/scripts/addons/blender_chat_mcp/geometry_presets.py", line 252, in set_geometry_nodes_input
+    before = modifier.get(identifier, default)
+TypeError: this type doesn't support IDProperties
+PASS action_slot_curves {'layered': True, 'legacy_curves': False}
+PASS file_operator_selection {'GLB': 'EXPORT_SCENE_OT_gltf', 'GLTF': 'EXPORT_SCENE_OT_gltf', 'FBX': 'EXPORT_SCENE_OT_fbx', 'OBJ': 'WM_OT_obj_export', 'STL': 'WM_OT_stl_export', 'PLY': 'WM_OT_ply_export', '.glb': 'IMPORT_SCENE_OT_gltf', '.gltf': 'IMPORT_SCENE_OT_gltf', '.stl': 'WM_OT_stl_import', '.ply': 'WM_OT_ply_import'}
+Traceback (most recent call last):
+  File "/workspace/scratch/f6c8e07014d1/tests/compat_features.py", line 117, in <module>
+    assert not failures, failures
+           ^^^^^^^^^^^^
+AssertionError: ['geometry_sockets']
+
+Error: script failed, file: 'tests/compat_features.py', exiting.
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+
+Blender quit

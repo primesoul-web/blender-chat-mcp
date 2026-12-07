@@ -1,0 +1,15 @@
+reloading addon meta-data: blender_chat_mcp '/tmp/blender-matrix-9fx5b2gc/scripts/addons/blender_chat_mcp/__init__.py' (time-stamp change detected)
+Modules Installed () from '/workspace/scratch/f6c8e07014d1/dist/Blender_Chat_MCP_2.2.0.zip' into '/tmp/blender-matrix-9fx5b2gc/scripts/addons'
+Info: Modules Installed () from '/workspace/scratch/f6c8e07014d1/dist/Blender_Chat_MCP_2.2.0.zip' into '/tmp/blender-matrix-9fx5b2gc/scripts/addons'
+CREASE: original error reproduced on BMesh float layer alias.
+BEVEL_WEIGHT: original error reproduced on BMesh float layer alias.
+reloading addon meta-data: blender_chat_mcp '/tmp/blender-matrix-9fx5b2gc/scripts/addons/blender_chat_mcp/__init__.py' (time-stamp change detected)
+Modules Installed () from '/workspace/scratch/f6c8e07014d1/dist/Blender_Chat_MCP_2.2.2.zip' into '/tmp/blender-matrix-9fx5b2gc/scripts/addons'
+Info: Modules Installed () from '/workspace/scratch/f6c8e07014d1/dist/Blender_Chat_MCP_2.2.2.zip' into '/tmp/blender-matrix-9fx5b2gc/scripts/addons'
+module changed on disk: '/tmp/blender-matrix-9fx5b2gc/scripts/addons/blender_chat_mcp/__init__.py' reloading...
+CREASE: create, update and clear passed on BMesh float layer alias.
+BEVEL_WEIGHT: create, update and clear passed on BMesh float layer alias.
+In-place ZIP upgrade and dependent imports after re-enable passed.
+Blender 5.0.1 (hash a3db93c5b259 built 2025-12-16 01:30:59)
+
+Blender quit

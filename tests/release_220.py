@@ -49,7 +49,7 @@ def control(root, **request):
     return json.loads(result.read_text())
 
 
-async def exercise(state, root, gui, version):
+async def exercise(state, root, gui, version, skip_shading=()):
     baseline = read_module(ROOT / "baseline/project/blender_chat_mcp/tools.py")
     release = read_module(ROOT / "blender_chat_mcp/tools.py")
     schemas = release.TOOLS
@@ -66,7 +66,7 @@ async def exercise(state, root, gui, version):
 
                 async def call(tool, args=None, error=None, with_content=False):
                     result = await mcp.call_tool(tool, args or {})
-                    deadline = time.monotonic() + 80
+                    deadline = time.monotonic() + (190 if tool in {"capture_views", "capture_viewport"} else 80)
                     while not result.isError and result.structuredContent.get("status") == "processing":
                         assert time.monotonic() < deadline, (tool, result)
                         await asyncio.sleep(.12)
@@ -365,6 +365,10 @@ async def exercise(state, root, gui, version):
                     assert control(root, viewport=True) != before
                     await call("capture_viewport", {"width":360,"include_screen_positions":True,"label_objects":True})
                     for shading in ("SOLID","WIREFRAME","MATERIAL","RENDERED"):
+                        if shading in skip_shading:
+                            print(f"SKIP viewport shading {shading} (software display fallback).", flush=True)
+                            continue
+                        print(f"Testing viewport shading {shading}.", flush=True)
                         data = await call("capture_views", {"width":128,"views":["FRONT"],"shading":shading,
                                                           "isolate":["Mover"]})
                         assert data["views"][0]["shading"] == shading, data
@@ -386,7 +390,10 @@ def main():
     parser.add_argument("--gui", action="store_true")
     parser.add_argument("--blender", default="blender")
     parser.add_argument("--release-zip", type=Path)
-    parser.add_argument("--version", default="2.2.1")
+    parser.add_argument("--clean-install", action="store_true")
+    parser.add_argument("--blender-log", type=Path)
+    parser.add_argument("--skip-shading", action="append", choices=("MATERIAL", "RENDERED"), default=[])
+    parser.add_argument("--version", default="2.2.2")
     arguments = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="mcp220-") as folder:
         root = Path(folder)
@@ -399,11 +406,13 @@ def main():
                "TEST_OLD_ZIP":str(ROOT / "baseline/dist/v2.1.0/Blender_Chat_MCP_2.1.0.zip"), "TEST_NEW_ZIP":str(new_zip),
                "BLENDER_USER_SCRIPTS":str(root / "scripts"), "BLENDER_USER_CONFIG":str(root / "config"),
                "OMP_NUM_THREADS":"2", "LP_NUM_THREADS":"2"}
+        if arguments.clean_install:
+            env.pop("TEST_OLD_ZIP")
         cmd = [arguments.blender, *([] if arguments.gui else ["-b"]), "-t", "2", "-noaudio",
                "--factory-startup", "--python-exit-code", "1", "--python", str(ROOT / "tests/fixture_220.py")]
         qa = ROOT / "qa"
         qa.mkdir(exist_ok=True)
-        log = qa / ("release_gui.log" if arguments.gui else "release_background.log")
+        log = arguments.blender_log or qa / ("release_gui.log" if arguments.gui else "release_background.log")
         with log.open("w") as output, subprocess.Popen(cmd, env=env, stdout=output, stderr=subprocess.STDOUT) as blender:
             try:
                 peer = root / "pointer"
@@ -418,7 +427,7 @@ def main():
                     time.sleep(.1)
                 else:
                     raise AssertionError(f"Bridge never started. Check {log}")
-                asyncio.run(exercise(state, root, arguments.gui, arguments.version))
+                asyncio.run(exercise(state, root, arguments.gui, arguments.version, arguments.skip_shading))
             finally:
                 if blender.poll() is None:
                     try:

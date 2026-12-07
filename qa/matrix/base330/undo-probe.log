@@ -1,0 +1,9 @@
+{'name': 'Undo Test', 'type': 'EMPTY'}
+{'tools': ['create_empty'], 'appeared': [], 'disappeared': ['Undo Test'], 'appeared_count': 0, 'disappeared_count': 1}
+counts [53, 55, 55, 53]
+6[2].use_extra_user False True
+35[1].use_extra_user False True
+/home/agent/.local/run/gvfs/ non-existent directory
+Saved session recovery to '/tmp/quit.blend'
+
+Blender quit

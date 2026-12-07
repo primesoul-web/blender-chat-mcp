@@ -12,14 +12,14 @@ Connect Google Gemini Web, Claude, ChatGPT & GitHub Copilot with Blender using M
 
 ---
 
-[![Version](https://img.shields.io/badge/version-2.2.1-f5792a?style=flat-square)](#step-1-download--install-the-add-on-in-blender)
-[![Blender](https://img.shields.io/badge/Blender-3.3%2B-265787?style=flat-square)](https://www.blender.org/)
+[![Version](https://img.shields.io/badge/version-2.2.2-f5792a?style=flat-square)](#step-1-download--install-the-add-on-in-blender)
+[![Blender](https://img.shields.io/badge/Blender-3.3%20%E2%80%93%205.3-265787?style=flat-square)](docs/COMPATIBILITY_AUDIT_2.2.2.md)
 [![MCP Tools](https://img.shields.io/badge/MCP%20Tools-114%20across%205%20Sets-4ea1ff?style=flat-square)](docs/TOOLS_REFERENCE.md)
 [![No API Key](https://img.shields.io/badge/API%20Key-Not%20Required-2ea44f?style=flat-square)](#step-5-connect-your-ai-chat)
 [![OAuth 2.1](https://img.shields.io/badge/Auth-OAuth%202.1%20%2B%20PKCE-6f42c1?style=flat-square)](#step-4-start-the-bridge-choose-tool-set--permissions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
 
-[Download Add-on Build (v2.2.1 ZIP)](../../releases/tag/v2.2.1) · [Upload AI Workflow Guide (.md)](docs/Blender_Chat_MCP_2.2.1_AI_Workflow_Guide.md) · [114-Tool Reference](docs/TOOLS_REFERENCE.md) · [QA Verification Report](docs/VERIFICATION_REPORT.md)
+[Download Add-on Build (v2.2.2 ZIP)](../../releases/tag/v2.2.2) · [Upload AI Workflow Guide (.md)](docs/Blender_Chat_MCP_2.2.2_AI_Workflow_Guide.md) · [114-Tool Reference](docs/TOOLS_REFERENCE.md) · [3.3–5.3 Compatibility Audit](docs/COMPATIBILITY_AUDIT_2.2.2.md) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -37,7 +37,7 @@ Connect **Gemini Web**, **Claude**, **ChatGPT**, or **local desktop MCP clients*
 
 ## Upload the AI Workflow Guide to Your Chat UI (Recommended)
 
-For the best results—especially in **Gemini Web**, **Claude**, or **ChatGPT**—download [`Blender_Chat_MCP_2.2.1_AI_Workflow_Guide.md`](docs/Blender_Chat_MCP_2.2.1_AI_Workflow_Guide.md) (also attached to [Release `v2.2.1`](../../releases/tag/v2.2.1)) and **upload/attach it to your chat or Custom Gem/Project instructions**.
+For the best results—especially in **Gemini Web**, **Claude**, or **ChatGPT**—download [`Blender_Chat_MCP_2.2.2_AI_Workflow_Guide.md`](docs/Blender_Chat_MCP_2.2.2_AI_Workflow_Guide.md) (also attached to [Release `v2.2.2`](../../releases/tag/v2.2.2)) and **upload/attach it to your chat or Custom Gem/Project instructions**.
 
 It teaches your AI chat exact rules upfront:
 - Using `batch` or sequential calls so Blender never reports `"Blender is busy"`
@@ -52,19 +52,20 @@ It teaches your AI chat exact rules upfront:
 | --- | --- |
 | [`assets/hero-banner.png`](assets/hero-banner.png) | Repository hero banner (`PNG`) |
 | [`blender_chat_mcp/`](blender_chat_mcp/) | Full add-on source code (24 Python modules, zero external packages) |
-| [`dist/Blender_Chat_MCP_2.2.1.zip`](dist/Blender_Chat_MCP_2.2.1.zip) | Ready-to-install Blender add-on build ZIP (`v2.2.1`) |
+| [`dist/Blender_Chat_MCP_2.2.2.zip`](dist/Blender_Chat_MCP_2.2.2.zip) | Ready-to-install Blender add-on build ZIP (`v2.2.2`) |
 | [`scripts/build.py`](scripts/build.py) | Script to rebuild `dist/Blender_Chat_MCP_<version>.zip` from source |
-| [`docs/Blender_Chat_MCP_2.2.1_AI_Workflow_Guide.md`](docs/Blender_Chat_MCP_2.2.1_AI_Workflow_Guide.md) | **AI-ready Markdown workflow guide** (upload to Gemini/Claude/ChatGPT Web UI) |
+| [`docs/Blender_Chat_MCP_2.2.2_AI_Workflow_Guide.md`](docs/Blender_Chat_MCP_2.2.2_AI_Workflow_Guide.md) | **AI-ready Markdown workflow guide** (upload to Gemini/Claude/ChatGPT Web UI) |
 | [`docs/TOOLS_REFERENCE.md`](docs/TOOLS_REFERENCE.md) | Complete reference table of all 114 tools, permissions, and Tool Sets |
-| [`docs/VERIFICATION_REPORT.md`](docs/VERIFICATION_REPORT.md) | Full Linux (Blender 4.3.2) & Windows 10 (Blender 3.3.0 + Gemini) QA report |
-| [`docs/Blender_Chat_MCP_2_2_1_Guide.md`](docs/Blender_Chat_MCP_2_2_1_Guide.md) | Official 2.2.1 release guide and prompt examples |
-| [`tests/`](tests/) & [`qa/`](qa/) | Automated MCP test suite and recorded verification logs |
+| [`docs/COMPATIBILITY_AUDIT_2.2.2.md`](docs/COMPATIBILITY_AUDIT_2.2.2.md) | Multi-version compatibility matrix (**Blender 3.3.0 – 5.3.0**) |
+| [`docs/VERIFICATION_REPORT.md`](docs/VERIFICATION_REPORT.md) | Windows 10 (Blender 3.3.0 + live Gemini) & Linux field verification report |
+| [`CHANGELOG.md`](CHANGELOG.md) | Release history (`v2.2.0` – `v2.2.2`) |
+| [`tests/`](tests/) & [`qa/`](qa/) | Automated multi-version compatibility suite and recorded matrix logs |
 
 ---
 
 ## Requirements
 
-- **Blender:** `3.3.0` or newer (tested on **Blender 3.3.0 on Windows 10** and **Blender 4.3.2 on Linux**)
+- **Blender:** `3.3.0` through `5.3.0` (verified across 8 Linux builds `3.3.0`–`5.3.0` and **Windows 10 + Blender 3.3.0 + live Gemini Web**)
 - **Python:** Bundled Blender Python 3.10+, or a system **Python 3.10+** installation if configured in preferences
 - **For Remote Web Chats (Gemini / Claude / ChatGPT):** [`cloudflared`](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/downloads/) (free, no Cloudflare account needed for Quick Tunnels) or your own HTTPS reverse proxy
 
@@ -72,11 +73,11 @@ It teaches your AI chat exact rules upfront:
 
 ## Step 1: Download & Install the Add-on in Blender
 
-1. Download [`dist/Blender_Chat_MCP_2.2.1.zip`](dist/Blender_Chat_MCP_2.2.1.zip) (or from the repository's **Releases** page). **Do not unzip it** — Blender installs the `.zip` file directly.
+1. Download [`dist/Blender_Chat_MCP_2.2.2.zip`](dist/Blender_Chat_MCP_2.2.2.zip) (or from [Release `v2.2.2`](../../releases/tag/v2.2.2)). **Do not unzip it** — Blender installs the `.zip` file directly.
 2. Open Blender and go to **Edit → Preferences → Add-ons**.
 3. Install the ZIP:
-   - **Blender 3.3 – 4.1:** Click **Install…** at the top right, select `Blender_Chat_MCP_2.2.1.zip`, and click **Install Add-on**.
-   - **Blender 4.2 and newer:** Click the **▼** dropdown at the top right → **Install from Disk…**, select `Blender_Chat_MCP_2.2.1.zip`, and click **Install from Disk**.
+   - **Blender 3.3 – 4.1:** Click **Install…** at the top right, select `Blender_Chat_MCP_2.2.2.zip`, and click **Install Add-on**.
+   - **Blender 4.2 and newer:** Click the **▼** dropdown at the top right → **Install from Disk…**, select `Blender_Chat_MCP_2.2.2.zip`, and click **Install from Disk**.
 4. Search for **Blender Chat MCP** in the add-ons list and check its box to enable it.
 
 *(If upgrading from an older version: in Blender's 3D Viewport press `N` → **Chat MCP** → **Stop Bridge**, disable the old add-on in Preferences, install the new ZIP, and re-enable.)*
@@ -236,23 +237,22 @@ If you modify files inside `blender_chat_mcp/` and want to rebuild the installab
 python scripts/build.py
 ```
 
-This generates `dist/Blender_Chat_MCP_2.2.1.zip` containing only the clean `.py` modules inside `blender_chat_mcp/`.
+This generates `dist/Blender_Chat_MCP_2.2.2.zip` containing only the clean `.py` modules inside `blender_chat_mcp/`.
 
 ---
 
 ## Running the Automated Tests
 
-The `tests/` directory contains the automated verification suite (requires Blender, `httpx`, and the official `mcp` Python SDK):
+The `tests/` directory contains the multi-version compatibility suite (requires Blender, `httpx`, and the official `mcp` Python SDK):
 
 ```bash
-python tests/release_220.py
-python tests/regress_210.py
-# Graphical suite (requires display or Xvfb on Linux):
-python tests/release_220.py --gui
-python tests/regress_210.py --gui
+# Run full background + GUI compatibility matrix across installed Blender binaries:
+xvfb-run -a python3 tests/compat_matrix.py \
+  --zip dist/Blender_Chat_MCP_2.2.2.zip --logs qa/local-matrix \
+  /path/to/blender-3.3.0/blender /path/to/blender-5.3.0/blender
 ```
 
-See [`tests/README.md`](tests/README.md) and [`docs/VERIFICATION_REPORT.md`](docs/VERIFICATION_REPORT.md) for full details.
+See [`tests/README.md`](tests/README.md) and [`docs/COMPATIBILITY_AUDIT_2.2.2.md`](docs/COMPATIBILITY_AUDIT_2.2.2.md) for full details.
 
 ---
 
@@ -263,7 +263,7 @@ See [`tests/README.md`](tests/README.md) and [`docs/VERIFICATION_REPORT.md`](doc
 | *"Install Cloudflare cloudflared or set its location..."* | Download `cloudflared`, place it in e.g. `C:\Tools\cloudflared\cloudflared.exe`, and set **Cloudflared Executable** in add-on preferences. |
 | *"Set a Python 3.10+ executable..."* | Install Python 3.10+ and set **Python 3.10+ Override** in add-on preferences to your `python.exe`. |
 | *"The MCP server could not be reached"* | Your Cloudflare Quick Tunnel URL changed when restarting the bridge, or the bridge isn't running. Copy the latest URL from Blender. |
-| *"Origin is outside the configured MCP endpoint"* | Make sure you are on `2.2.1` (includes the `Origin: null` consent-submission fix in `bridge.py`). |
+| *"Origin is outside the configured MCP endpoint"* | Make sure you are on `2.2.1` or `2.2.2` (includes the `Origin: null` consent-submission fix in `bridge.py`). |
 | *"Choose an Export Folder / Asset Folder..."* | Set existing folders under **Edit → Preferences → Add-ons → Blender Chat MCP** and save preferences. |
 | *"Switch Blender to Object Mode..."* | Exit Edit/Sculpt/Pose mode into **Object Mode** in Blender's 3D Viewport. |
 | *"Blender is busy"* | Ask the chat to run tool calls sequentially or batch them with `batch`. |
