@@ -1,12 +1,41 @@
-# Blender Chat MCP (v2.2.1)
+<div align="center">
 
-Connect any MCP-compatible AI chat (**Gemini Web**, **Claude**, **ChatGPT**, or **local desktop MCP clients**) directly to the live **Blender** scene running on your computer.
+<img src="assets/hero-banner.png" alt="Web Chat Blender MCP — Connect Blender to Gemini Web, Claude, ChatGPT & Local MCP Clients" width="760">
 
-- **114 built-in MCP tools** across **5 selectable Tool Sets** (`All`, `Core`, `Modeling`, `Animation`, `Presentation`)
-- **Zero third-party dependencies** — uses Blender's bundled Python (or Python 3.10+ standard library)
-- **Built-in OAuth 2.1 + S256 PKCE + One-Time Pairing Code** for secure remote access over Cloudflare Tunnel or your own HTTPS reverse proxy
+# Web Chat Blender MCP
+
+**Control Blender directly from Gemini Web, Claude, ChatGPT, and local MCP chats — no API key required.**
+
+[![Version](https://img.shields.io/badge/version-2.2.1-f5792a?style=flat-square)](#step-1-download--install-the-add-on-in-blender)
+[![Blender](https://img.shields.io/badge/Blender-3.3%2B-265787?style=flat-square)](https://www.blender.org/)
+[![MCP Tools](https://img.shields.io/badge/MCP%20Tools-114%20across%205%20Sets-4ea1ff?style=flat-square)](docs/TOOLS_REFERENCE.md)
+[![No API Key](https://img.shields.io/badge/API%20Key-Not%20Required-2ea44f?style=flat-square)](#step-5-connect-your-ai-chat)
+[![OAuth 2.1](https://img.shields.io/badge/Auth-OAuth%202.1%20%2B%20PKCE-6f42c1?style=flat-square)](#step-4-start-the-bridge-choose-tool-set--permissions)
+
+[Download Add-on Build (v2.2.1 ZIP)](../../releases/tag/v2.2.1) · [Upload AI Workflow Guide (.md)](docs/Blender_Chat_MCP_2.2.1_AI_Workflow_Guide.md) · [114-Tool Reference](docs/TOOLS_REFERENCE.md) · [QA Verification Report](docs/VERIFICATION_REPORT.md)
+
+</div>
+
+---
+
+Connect **Gemini Web**, **Claude**, **ChatGPT**, or **local desktop MCP clients** straight to the active **Blender** scene on your computer—using your existing web chat subscription instead of paying for external API tokens.
+
+- **No API Key Needed** — pairs securely with Gemini Web Custom Connected Apps, Claude Custom Connectors, and ChatGPT MCP Apps via Cloudflare Tunnel + OAuth 2.1 + one-time Pairing Code
+- **114 Built-In MCP Tools** across **5 Selectable Tool Sets** (`All`, `Core`, `Modeling`, `Animation`, `Presentation`)
+- **Zero Third-Party Dependencies** — runs on Blender's bundled Python (or Python 3.10+ standard library)
 - **Strict Opt-In Safety Gates** — starts read-only every session; scene edits, deletion, file writes, and Python script execution are separate toggles in Blender
-- **Batching & One-Step Undo** — run 1–25 chained calls (`$1.name`, `$last.name`) with `dry_run` preflight and revert with a single `undo`
+- **Batching & One-Step Undo** — chain `1–25` edits (`$1.name`, `$last.name`) with `dry_run` preflight and revert with a single `undo`
+
+---
+
+## Upload the AI Workflow Guide to Your Chat UI (Recommended)
+
+For the best results—especially in **Gemini Web**, **Claude**, or **ChatGPT**—download [`Blender_Chat_MCP_2.2.1_AI_Workflow_Guide.md`](docs/Blender_Chat_MCP_2.2.1_AI_Workflow_Guide.md) (also attached to [Release `v2.2.1`](../../releases/tag/v2.2.1)) and **upload/attach it to your chat or Custom Gem/Project instructions**.
+
+It teaches your AI chat exact rules upfront:
+- Using `batch` or sequential calls so Blender never reports `"Blender is busy"`
+- Using spatial JSON bounds (`objects_in_camera_view`, `measure_objects`, `include_screen_positions`) when a web UI drops MCP viewport images
+- Exact schemas (`create_node_material` 4-element link arrays, `set_render_engine` before `denoise`, `undo(..., force=true)`) and scene cleanup (`purge_unused_data`)
 
 ---
 
@@ -14,12 +43,14 @@ Connect any MCP-compatible AI chat (**Gemini Web**, **Claude**, **ChatGPT**, or 
 
 | Path | Description |
 | --- | --- |
+| [`assets/hero-banner.png`](assets/hero-banner.png) | Repository hero banner (`PNG`) |
 | [`blender_chat_mcp/`](blender_chat_mcp/) | Full add-on source code (24 Python modules, zero external packages) |
 | [`dist/Blender_Chat_MCP_2.2.1.zip`](dist/Blender_Chat_MCP_2.2.1.zip) | Ready-to-install Blender add-on build ZIP (`v2.2.1`) |
 | [`scripts/build.py`](scripts/build.py) | Script to rebuild `dist/Blender_Chat_MCP_<version>.zip` from source |
+| [`docs/Blender_Chat_MCP_2.2.1_AI_Workflow_Guide.md`](docs/Blender_Chat_MCP_2.2.1_AI_Workflow_Guide.md) | **AI-ready Markdown workflow guide** (upload to Gemini/Claude/ChatGPT Web UI) |
 | [`docs/TOOLS_REFERENCE.md`](docs/TOOLS_REFERENCE.md) | Complete reference table of all 114 tools, permissions, and Tool Sets |
 | [`docs/VERIFICATION_REPORT.md`](docs/VERIFICATION_REPORT.md) | Full Linux (Blender 4.3.2) & Windows 10 (Blender 3.3.0 + Gemini) QA report |
-| [`docs/Blender_Chat_MCP_2_2_1_Guide.md`](docs/Blender_Chat_MCP_2_2_1_Guide.md) | Detailed release guide and prompt examples |
+| [`docs/Blender_Chat_MCP_2_2_1_Guide.md`](docs/Blender_Chat_MCP_2_2_1_Guide.md) | Official 2.2.1 release guide and prompt examples |
 | [`tests/`](tests/) & [`qa/`](qa/) | Automated MCP test suite and recorded verification logs |
 
 ---
